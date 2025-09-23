@@ -45,8 +45,8 @@ def load_images_from_folder(folder, label):
 data, labels = [], []
 
 # person1 = label 0, person2 = label 1
-d1, l1 = load_images_from_folder("dataset/bill", 0)
-d2, l2 = load_images_from_folder("dataset/elon", 1)
+d1, l1 = load_images_from_folder("dataset/images_big", 0)
+d2, l2 = load_images_from_folder("dataset/images_small", 1)
 
 data.extend(d1); labels.extend(l1)
 data.extend(d2); labels.extend(l2)
@@ -84,6 +84,6 @@ def predict_image(filepath):
     img = Image.open(filepath)
     features = extract_hog(img).reshape(1, -1)
     pred = knn.predict(features)[0]
-    return "Bill Gates" if pred == 0 else "Elon Musk"
+    return "Xe cỡ lớn" if pred == 0 else "Xe nhỏ"
 
-print("Dự đoán:", predict_image("dataset/who/who3.jpg"))
+# print("Dự đoán:", predict_image("dataset/which_vehicle/example.jpg"))
